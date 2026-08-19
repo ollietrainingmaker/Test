@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page doesn't exist." noindex>
+  <section class="container not-found">
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or may have moved.</p>
+    <a class="not-found__cta" href="/">Back to home</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-7);
+    text-align: center;
+  }
+
+  .not-found h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .not-found__cta {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>

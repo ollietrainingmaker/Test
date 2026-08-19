@@ -1,0 +1,35 @@
+---
+// Basic per-page SEO/OG tags (brief §23, §24).
+// Structured data (JSON-LD) is added in Phase 5 (TASK-044) once there's
+// real content to describe — not stubbed here to avoid spamming schema.org
+// markup with placeholder values (brief §23: "Không spam structured data").
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex = false } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImage = image
+  ? new URL(image, Astro.site).toString()
+  : new URL('/social/default.jpg', Astro.site).toString();
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex,nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:url" content={canonicalURL} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />

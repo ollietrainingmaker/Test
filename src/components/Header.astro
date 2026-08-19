@@ -1,0 +1,63 @@
+---
+// Placeholder header. Nav items, mobile menu, and real styling are Phase 1
+// (TASK-012) + Phase 2 once the sitemap (brief §11) is built out.
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Articles', href: '/articles' },
+  { label: 'About', href: '/about' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="/">Site Name</a>
+    <nav aria-label="Primary">
+      <ul class="site-header__nav">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+  }
+
+  .site-header__brand {
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header__nav a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__nav a:hover {
+    color: var(--color-accent);
+  }
+</style>

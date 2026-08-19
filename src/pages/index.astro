@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Site Name — tagline goes here"
+  description="Placeholder description. Replace once Phase 2 content and copy are ready."
+>
+  <section class="container hero">
+    <h1>Foundation is up.</h1>
+    <p>
+      This is the Phase 0 scaffold: Astro + TypeScript, base layout, and Cloudflare Pages config.
+      The real home page (hero, featured content, CTA grid — brief §11) is built in Phase 2.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-7);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0 0 var(--space-3);
+  }
+
+  .hero p {
+    color: var(--color-text-muted);
+    max-width: 40ch;
+  }
+</style>

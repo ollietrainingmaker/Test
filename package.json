@@ -1,0 +1,47 @@
+{
+  "name": "website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static-first content/marketing website — Astro on Cloudflare Pages, images via Google Drive -> R2. See docs/architecture.md.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "echo \"[Phase 5] no unit tests yet — see tests/unit\" && exit 0",
+    "test:e2e": "echo \"[Phase 5] no e2e tests yet — see tests/e2e\" && exit 0",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "sync:drive": "tsx scripts/sync-drive.ts",
+    "process:images": "tsx scripts/process-images.ts",
+    "generate:social": "tsx scripts/generate-social.ts",
+    "ci": "npm run format:check && npm run lint && npm run validate:content && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.2.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "eslint": "^10.8.1",
+    "eslint-plugin-astro": "^1.7.0",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^5.3.0",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.3"
+  }
+}

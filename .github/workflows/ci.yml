@@ -1,0 +1,41 @@
+name: CI
+
+# Deliberately does NOT deploy. Cloudflare Pages' own Git integration
+# builds and deploys on push (connect the repo in the Cloudflare
+# dashboard) — that keeps rollback as simple as "Deployments -> previous
+# -> Rollback" (brief §32) with no extra pipeline to debug. This workflow
+# is a pre-merge safety net only: if it's red, Pages would have failed too.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Validate content
+        run: npm run validate:content
+
+      - name: Type check + build
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: https://example.com
+          PUBLIC_ASSET_URL: https://assets.example.com
