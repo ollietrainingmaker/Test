@@ -1,16 +1,8 @@
-name = "website"
+name = "test"
 compatibility_date = "2026-08-01"
 
-# This project is a static Astro build. Cloudflare Pages serves `dist/`
-# directly as static assets — no Pages Functions / Workers routing is
-# configured here (brief §10, §29: static requests must never go through a
-# Worker). If/when a real dynamic need shows up (contact form, etc.),
-# add routes under `functions/api/*` and a matching `_routes.json` in
-# `public/` so only that path is handled dynamically — everything else
-# must keep bypassing it.
-pages_build_output_dir = "dist"
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
 
 [vars]
-# Non-secret build-time vars can go here for `wrangler pages dev` parity.
-# Real secrets are set in the Cloudflare Pages dashboard (Settings →
-# Environment variables) or via `wrangler pages secret put`, never here.
